@@ -4,7 +4,7 @@
    - Target local model: `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`3.09 GB` VRAM at `num_ctx=16384`, `4611 / 8188 MiB` GPU on RTX 4060 Laptop GPU, `4.27s` warm avg).
    - Training host: Free `16 GB+` cloud GPU (**Kaggle** `2x T4`/`P100`, **Google Colab** `T4` with `fp16=True`, or **Modal/Lightning** `L4`/`A10G` with `bf16=True`). Download only the `~65 MB` `r=16` LoRA adapter; keep `.env`/secrets off cloud notebooks (public NSE/BSE filings only).
    - Local merge & quantization tools (already on disk under `C:\Users\vaibh\Downloads\Projects\llama.cpp`): `convert_hf_to_gguf.py`, `convert_lora_to_gguf.py`, `llama-b11712-bin-win-cuda-12.4-x64\llama-quantize.exe`, and `llama-imatrix.exe`.
-   - Multimodal strategy: Audio unused/disabled. Feed **rendered PDF page images + `pypdf` text** on table-heavy/scanned filings (`RVNL`, financial statements, credit ratings, capacity tables) while keeping `finetune_vision_layers=False` (vision encoder frozen, `finetune_language_layers=True`) to fit `16 GB` cloud VRAM.
+   - Multimodal strategy: **Vision ON (`finetune_vision_layers=True`)**, **Audio & Video OFF** (unused/disabled). Feed **rendered PDF page images + `pypdf` text** on table-heavy/scanned filings (`RVNL`, financial statements, credit ratings, capacity tables) alongside `finetune_language_layers=True`.
 
 2. **Multi-Task Dataset Scope (single LoRA, schema-routed by `kind`):**
    - **Existing `scanner/llm.py` & `scanner/conclude.py` tasks:**
@@ -22,7 +22,7 @@
      - `filing_v1`: Other exchange filings (QIP/fundraising, litigation/regulatory orders, KMP changes, promoter pledges).
 
 3. **Holdout & Eval:**
-   - Zero overlap with `finding27d` (`48` filings) and `finding27e` (`50` filings); recommended initial mix `~500–600` rows (`~150` `order_v1` + `~50–75` per other task), benchmarked apple-to-apple via `score_first.py` against the `41/48` (`85.4%`) / `40/50` (`80.0%`) stock `Q4_K_M` baseline.
+   - Zero overlap with `finding27d` (`48` filings) and `finding27e` (`50` filings); target **`250–300` samples per task type** (`2,500–3,000` total across all `10` tasks) with original file/source references (`source_ref`) recorded in `datasets/dataset_review.csv`, benchmarked apple-to-apple via `score_first.py` against the `41/48` (`85.4%`) / `40/50` (`80.0%`) stock `Q4_K_M` baseline.
 
 ## References
 - Repository overview: [`README.md`](../README.md) (https://github.com/maxh8086/gemma-stock-market-expert)

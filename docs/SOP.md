@@ -6,12 +6,12 @@
 
 ## 2. Multi-Task Dataset Format
 - Base model: `unsloth/gemma-4-E4B-it` (`gemma-4` chat template, `enable_thinking=False` for structured extraction tasks).
-- Multimodal policy: Audio unused/disabled. Include rendered PDF page images alongside `pypdf` text on table-heavy/scanned filings (`results_v1`, `capacity_v1`, `rating_v1`, `order_v1` image annexures) while keeping `finetune_vision_layers=False`.
-- Task mix (`~500–600` initial rows): `order_v1` (`~150`, including buyer-role `other` & MW/capacity-only `null` examples) + `~50–75` each for `capacity_v1`, `guidance_v1`, `conclude`, `corporate`, `smart_decision`, `concall_v1`, `results_v1`, `rating_v1`, `filing_v1`.
+- Multimodal policy: **Vision ON (`finetune_vision_layers=True`)**, **Audio & Video OFF** (unused/disabled). Include rendered PDF page images alongside `pypdf` text on table-heavy/scanned filings (`results_v1`, `capacity_v1`, `rating_v1`, `order_v1` image annexures).
+- Task mix (`250–300` samples per task type, `2,500–3,000` total, with original file/source references in `datasets/dataset_review.csv`): `order_v1`, `capacity_v1`, `guidance_v1`, `conclude`, `corporate`, `smart_decision`, `concall_v1`, `results_v1`, `rating_v1`, `filing_v1`.
 
 ## 3. Cloud Training (Free 16 GB+ GPU: Colab T4 / Kaggle 2x T4 / Modal L4)
 - Keep `.env` and private keys off cloud notebooks (train only on public NSE/BSE filings).
-- Config: `FastVisionModel.from_pretrained(..., max_seq_length=2048, load_in_4bit=True)`, `get_peft_model(..., finetune_vision_layers=False, finetune_language_layers=True, r=16, lora_alpha=32, lora_dropout=0.0)`, `SFTTrainer` (`batch_size=1`, `grad_accum=4`, `epochs=3`, `lr=2e-4`, `optim="paged_adamw_8bit"`).
+- Config: `FastVisionModel.from_pretrained(..., max_seq_length=2048, load_in_4bit=True)`, `get_peft_model(..., finetune_vision_layers=True, finetune_language_layers=True, r=16, lora_alpha=32, lora_dropout=0.0)`, `SFTTrainer` (`batch_size=1`, `grad_accum=4`, `epochs=3`, `lr=2e-4`, `optim="paged_adamw_8bit"`).
 - Export only the `~65 MB` LoRA adapter (or F16 GGUF LoRA) from cloud.
 
 ## 4. Local Merge, Quantization (`llama.cpp`) & Ollama Packaging
