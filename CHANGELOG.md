@@ -5,6 +5,11 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.2.1] - 2026-12-07
+
+### Changed
+- Added 90/10 validation split, epoch checkpointing (`save_total_limit=3`, `load_best_model_at_end=True`), `EarlyStoppingCallback(patience=2)`, and auto `resume_from_checkpoint` to [`scripts/train_unsloth_gemma4_e4b.py`](scripts/train_unsloth_gemma4_e4b.py) and [`scripts/train_unsloth_gemma4_e4b.ipynb`](scripts/train_unsloth_gemma4_e4b.ipynb).
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
