@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to `gemma-stock-market-expert` are documented in this file.
+Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
+
+## Unreleased
+
+## [0.1.0] - 2026-12-07
+
+### Added
+- Initialized repository structure (`datasets/`, `scripts/`, `modelfiles/`, `evals/`, `docs/`) and `.gitignore` excluding binary weights/GGUFs/checkpoints.
+- Added [`docs/MODEL_SPEC.md`](docs/MODEL_SPEC.md) with consolidated `gemma-4-E4B-it` multi-task requirements (`order_v1`, `capacity_v1`, `guidance_v1`, `conclude`, `corporate`, `smart_decision`, `concall_v1`, `results_v1`, `rating_v1`, `filing_v1`), holdout guardrails, and multimodal policy (vision ON, audio/video OFF).
+- Added [`docs/SOP.md`](docs/SOP.md) documenting holdout verification, cloud `16 GB+` Unsloth QLoRA training, local `llama.cpp` quantization (`Q4_K_M` / `IQ4_XS`), GitHub vs. Hugging Face Hub (`maxh8086`) split, default Ollama context window policy, and the FFmpeg + `faster-whisper` (STT/ASR) concall ingestion plan.
+- Added holdout-safe dataset builder, `251–275` samples/task index with `source_ref`, and GitHub-viewable `dataset_review.csv`.
+- Added 9-section Colab/Kaggle Unsloth QLoRA notebook (`scripts/train_unsloth_gemma4_e4b.ipynb`), local `llama.cpp` GGUF + Ollama packaging script (`scripts/package_gguf_ollama.ps1`), `modelfiles/Modelfile.template`, and Hugging Face Hub sync helper (`scripts/hf_sync.py`).
+- Added [`VERSION`](VERSION) (`0.1.0`) and this [`CHANGELOG.md`](CHANGELOG.md).
