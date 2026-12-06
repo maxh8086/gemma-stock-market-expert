@@ -53,12 +53,19 @@ def main() -> None:
         return {"text": text}
 
     ds = ds.map(_format)
+    split_ds = ds.train_test_split(test_size=0.1, seed=42)
+    train_dataset = split_ds["train"]
+    eval_dataset = split_ds["test"]
     use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+
+    from transformers import EarlyStoppingCallback
+    import glob
 
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,
-        train_dataset=ds,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
         args=SFTConfig(
             output_dir=args.output_dir,
             dataset_text_field="text",
@@ -71,12 +78,18 @@ def main() -> None:
             fp16=not use_bf16,
             max_length=args.max_seq_len,
             logging_steps=10,
+            eval_strategy="epoch",
             save_strategy="epoch",
+            save_total_limit=3,
+            load_best_model_at_end=True,
+            metric_for_best_model="eval_loss",
             report_to="none",
         ),
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
 
-    trainer.train()
+    has_ckpt = bool(glob.glob(os.path.join(args.output_dir, "checkpoint-*")))
+    trainer.train(resume_from_checkpoint=has_ckpt)
     os.makedirs(args.output_dir, exist_ok=True)
     model.save_pretrained(args.output_dir)
     tokenizer.save_pretrained(args.output_dir)
