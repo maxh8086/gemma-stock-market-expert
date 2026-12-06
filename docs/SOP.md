@@ -19,6 +19,11 @@
   - `convert_lora_to_gguf.py` / `convert_hf_to_gguf.py` + `llama-quantize.exe` (`Q4_K_M` / `IQ4_XS`).
 - Package in `modelfiles/` (`num_ctx 16384`, `num_gpu 99`, `temperature 0.0`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_NUM_PARALLEL=1`).
 
-## 5. Apple-to-Apple Evaluation & HF Sync
+## 5. Apple-to-Apple Evaluation & GitHub / Hugging Face Hub Split
 - Benchmark against stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`) using `score_first.py`.
-- Push versioned datasets, LoRA adapters, and quantized GGUFs to Hugging Face Hub (`huggingface_hub`), keeping local git clean of binary weights.
+- **Use both GitHub and Hugging Face Hub with strict separation of concerns:**
+  - **GitHub (Code, Docs & Recipes — text only):** Track `scripts/`, `docs/` (`SOP.md`, `MODEL_SPEC.md`), `modelfiles/`, `evals/`, and small eval scorecards (recommended **private** while iterating). Keep `*.gguf`, `*.safetensors`, `*.bin`, checkpoints, and raw PDFs/images excluded via `.gitignore`.
+  - **Hugging Face Hub (Datasets & Weights — large/versioned artifacts):**
+    - **HF Dataset repo** (`<user>/gemma-stock-market-expert-data`): versioned multi-task JSONL + rendered PDF page images (`v1`, `v2`, etc.).
+    - **HF Model repo** (`<user>/gemma-stock-market-expert`): `~65 MB` `r=16` LoRA adapter, merged/quantized GGUFs (`Q4_K_M`, `IQ4_XS`), and a model card recording the exact **GitHub commit SHA** + **HF dataset revision** used to train it.
+- **Workflow:** Cloud training (Colab/Kaggle) clones code from GitHub, pulls the dataset from HF Hub, and pushes only the trained LoRA adapter back to HF Hub; local Ollama pulls the quantized build via `ollama pull hf.co/<user>/gemma-stock-market-expert:Q4_K_M`.
