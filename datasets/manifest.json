@@ -1,6 +1,6 @@
 {
   "total_indexed_rows": 2726,
-  "labeled_train_rows": 399,
+  "labeled_train_rows": 949,
   "holdout_seq_ids": 150,
   "holdout_overlap": 0,
   "tasks_indexed": {
@@ -15,5 +15,11 @@
     "conclude": 275,
     "smart_decision": 275
   },
-  "target_per_task": 275
+  "target_per_task": 275,
+  "tasks_labeled": {
+    "order_v1": 148,
+    "corporate": 251,
+    "conclude": 275,
+    "smart_decision": 275
+  }
 }
