@@ -16,10 +16,15 @@ def _git_sha(repo_dir: Path) -> str:
         return "unknown"
 
 
+def _hf_token() -> str | None:
+    # Prefer GEMMA_HF_TOKEN (scoped write token for gemma-stock-market-expert repos); fall back to HF_TOKEN.
+    return os.environ.get("GEMMA_HF_TOKEN") or os.environ.get("HF_TOKEN") or None
+
+
 def upload_dataset(hf_user: str, dataset_dir: Path, message: str) -> str:
     from huggingface_hub import HfApi
 
-    api = HfApi(token=os.environ.get("HF_TOKEN") or None)
+    api = HfApi(token=_hf_token())
     repo_id = f"{hf_user}/gemma-stock-market-expert-data"
     api.create_repo(repo_id=repo_id, repo_type="dataset", private=False, exist_ok=True)
     commit_info = api.upload_folder(
@@ -42,7 +47,7 @@ def upload_model(
 ) -> str:
     from huggingface_hub import HfApi
 
-    api = HfApi(token=os.environ.get("HF_TOKEN") or None)
+    api = HfApi(token=_hf_token())
     repo_id = f"{hf_user}/gemma-stock-market-expert"
     api.create_repo(repo_id=repo_id, repo_type="model", private=False, exist_ok=True)
 

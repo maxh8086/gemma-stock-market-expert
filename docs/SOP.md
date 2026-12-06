@@ -26,7 +26,7 @@
   - **Hugging Face Hub (Datasets & Weights — public):**
     - **HF Dataset repo** (`maxh8086/gemma-stock-market-expert-data`): versioned multi-task JSONL + rendered PDF page images (`v1`, `v2`, etc.).
     - **HF Model repo** (`maxh8086/gemma-stock-market-expert`): `~65 MB` `r=16` LoRA adapter, merged/quantized GGUFs (`Q4_K_M`, `IQ4_XS`), and a model card recording the exact **GitHub commit SHA** + **HF dataset revision** used to train it.
-- **Workflow:** Cloud training (Colab/Kaggle) clones code from GitHub, pulls the dataset from HF Hub, and pushes only the trained LoRA adapter back to HF Hub; local Ollama pulls the quantized build via `ollama pull hf.co/maxh8086/gemma-stock-market-expert:Q4_K_M`.
+- **Workflow:** Cloud training (Colab/Kaggle) clones code from GitHub, authenticates via `GEMMA_HF_TOKEN` (Colab/Kaggle Secrets or env var), pulls the dataset from HF Hub, and pushes only the trained LoRA adapter back to HF Hub; local Ollama pulls the quantized build via `ollama pull hf.co/maxh8086/gemma-stock-market-expert:Q4_K_M`.
 
 ## 6. Concall Audio/Video Ingestion Plan (FFmpeg + STT/ASR -> Text + Key Slides)
 - **Why decouple STT from `gemma-4-E4B-it`:** Feeding raw 45–60 min concall audio/video into Gemma 4 blows past `8 GB` VRAM via visual/audio token explosion (`16–24 GB+` needed), lacks mature GGUF audio support in Ollama, and degrades numeric accuracy on Indian accents/Hinglish. Keeping `gemma-4-E4B-it` focused on **Text + Key Slide Images** preserves `~4.6–5.5 GB` local VRAM and free `16 GB` cloud training.
