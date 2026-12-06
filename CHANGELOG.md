@@ -5,6 +5,12 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-07
+
+### Added
+- Added [`scripts/label_dataset.py`](scripts/label_dataset.py) with deterministic `conclude` (`275`) and `smart_decision` (`275`) ground-truth labeling from `market_research.sqlite` fundamentals plus resumable Ollama teacher labeling (`--teacher-limit`) for remaining `source_indexed` tasks.
+- Updated [`datasets/manifest.json`](datasets/manifest.json) and [`datasets/dataset_review.csv`](datasets/dataset_review.csv) to `949` labeled rows (`order_v1: 148`, `corporate: 251`, `conclude: 275`, `smart_decision: 275`; `0` holdout overlap).
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
