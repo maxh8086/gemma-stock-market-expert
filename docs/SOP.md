@@ -22,8 +22,8 @@
 ## 5. Apple-to-Apple Evaluation & GitHub / Hugging Face Hub Split
 - Benchmark against stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`) using `score_first.py`.
 - **Use both GitHub and Hugging Face Hub with strict separation of concerns:**
-  - **GitHub (Code, Docs & Recipes — text only):** Track `scripts/`, `docs/` (`SOP.md`, `MODEL_SPEC.md`), `modelfiles/`, `evals/`, and small eval scorecards (recommended **private** while iterating). Keep `*.gguf`, `*.safetensors`, `*.bin`, checkpoints, and raw PDFs/images excluded via `.gitignore`.
-  - **Hugging Face Hub (Datasets & Weights — large/versioned artifacts):**
+  - **GitHub (Code, Docs & Recipes — text only, public):** Track `scripts/`, `docs/` (`SOP.md`, `MODEL_SPEC.md`), `modelfiles/`, `evals/`, and eval scorecards. Keep `*.gguf`, `*.safetensors`, `*.bin`, checkpoints, `.env`/secrets, and raw PDFs/images excluded via `.gitignore`.
+  - **Hugging Face Hub (Datasets & Weights — public):**
     - **HF Dataset repo** (`<user>/gemma-stock-market-expert-data`): versioned multi-task JSONL + rendered PDF page images (`v1`, `v2`, etc.).
     - **HF Model repo** (`<user>/gemma-stock-market-expert`): `~65 MB` `r=16` LoRA adapter, merged/quantized GGUFs (`Q4_K_M`, `IQ4_XS`), and a model card recording the exact **GitHub commit SHA** + **HF dataset revision** used to train it.
 - **Workflow:** Cloud training (Colab/Kaggle) clones code from GitHub, pulls the dataset from HF Hub, and pushes only the trained LoRA adapter back to HF Hub; local Ollama pulls the quantized build via `ollama pull hf.co/<user>/gemma-stock-market-expert:Q4_K_M`.
