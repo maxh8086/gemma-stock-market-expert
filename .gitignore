@@ -1,0 +1,22 @@
+# Model weights, checkpoints & GGUFs (stored on Hugging Face, never in git)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+weights/
+checkpoints/
+outputs/
+merged_model/
+
+# Environments & secrets
+.venv*/
+.env
+*.pem
+hf_token*
+
+# Raw large PDFs / images
+datasets/raw/
+__pycache__/
+*.pyc
+.DS_Store
