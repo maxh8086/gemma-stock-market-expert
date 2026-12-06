@@ -1,6 +1,6 @@
 FROM hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M
 # ADAPTER ./weights/gemma-stock-market-expert-r16.gguf
 
-PARAMETER num_ctx 16384
+# Keep Ollama default context window (no num_ctx override)
 PARAMETER num_gpu 99
 PARAMETER temperature 0.0

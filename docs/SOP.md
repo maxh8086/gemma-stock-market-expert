@@ -17,7 +17,7 @@
 ## 4. Local Merge, Quantization (`llama.cpp`) & Ollama Packaging
 - Convert/merge locally using `C:\Users\vaibh\Downloads\Projects\llama.cpp` via [`scripts/package_gguf_ollama.ps1`](../scripts/package_gguf_ollama.ps1):
   - `convert_lora_to_gguf.py` / `convert_hf_to_gguf.py` + `llama-quantize.exe` (`Q4_K_M` / `IQ4_XS`).
-- Package in `modelfiles/` (`num_ctx 16384`, `num_gpu 99`, `temperature 0.0`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_NUM_PARALLEL=1`).
+- Package in `modelfiles/` (keep Ollama default context window — omit `PARAMETER num_ctx` — with `num_gpu 99`, `temperature 0.0`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_NUM_PARALLEL=1`).
 
 ## 5. Evaluation & GitHub / Hugging Face Hub Split
 - Benchmark against stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`) using `score_first.py`.

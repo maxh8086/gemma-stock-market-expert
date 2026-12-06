@@ -33,7 +33,6 @@ if ($AdapterOnly) {
     $ModelfileBody = @"
 FROM hf.co/unsloth/gemma-4-E4B-it-GGUF:$Quant
 ADAPTER $LoraGguf
-PARAMETER num_ctx 16384
 PARAMETER num_gpu 99
 PARAMETER temperature 0.0
 "@
@@ -45,7 +44,6 @@ PARAMETER temperature 0.0
     Write-Host "Quantized GGUF: $QuantGguf"
     $ModelfileBody = @"
 FROM $QuantGguf
-PARAMETER num_ctx 16384
 PARAMETER num_gpu 99
 PARAMETER temperature 0.0
 "@
