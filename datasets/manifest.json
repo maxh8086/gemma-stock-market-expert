@@ -1,0 +1,13 @@
+{
+  "total_rows": 148,
+  "holdout_seq_ids": 150,
+  "holdout_overlap": 0,
+  "tasks": {
+    "order_v1": 148
+  },
+  "sources": {
+    "finding27": 48,
+    "finding27b": 50,
+    "finding27c": 50
+  }
+}
