@@ -14,6 +14,6 @@ Dedicated dataset, training, quantization, and evaluation repository for fine-tu
 ## References
 
 - **GitHub (Code & Docs):** https://github.com/maxh8086/gemma-stock-market-expert
-- **Scripts & Templates:** [`scripts/build_dataset.py`](scripts/build_dataset.py) | [`scripts/train_unsloth_gemma4_e4b.py`](scripts/train_unsloth_gemma4_e4b.py) | [`scripts/hf_sync.py`](scripts/hf_sync.py) | [`modelfiles/Modelfile.template`](modelfiles/Modelfile.template)
+- **Scripts & Templates:** [`scripts/build_dataset.py`](scripts/build_dataset.py) | [`scripts/train_unsloth_gemma4_e4b.py`](scripts/train_unsloth_gemma4_e4b.py) | [`scripts/package_gguf_ollama.ps1`](scripts/package_gguf_ollama.ps1) | [`scripts/hf_sync.py`](scripts/hf_sync.py) | [`modelfiles/Modelfile.template`](modelfiles/Modelfile.template)
 - **Hugging Face Hub (Public):** `<hf_user>/gemma-stock-market-expert-data` (datasets) & `<hf_user>/gemma-stock-market-expert` (LoRA + GGUFs)
 - **Upstream Baseline & Eval Report:** `Market-Scanner/docs/progress/finding27-fix-regression.md` (stock `Q4_K_M`: `41/48` on `finding27d`, `40/50` on `finding27e`)

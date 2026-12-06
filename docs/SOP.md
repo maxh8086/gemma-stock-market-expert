@@ -15,7 +15,7 @@
 - Export only the `~65 MB` LoRA adapter (or F16 GGUF LoRA) from cloud.
 
 ## 4. Local Merge, Quantization (`llama.cpp`) & Ollama Packaging
-- Convert/merge locally using `C:\Users\vaibh\Downloads\Projects\llama.cpp`:
+- Convert/merge locally using `C:\Users\vaibh\Downloads\Projects\llama.cpp` via [`scripts/package_gguf_ollama.ps1`](../scripts/package_gguf_ollama.ps1):
   - `convert_lora_to_gguf.py` / `convert_hf_to_gguf.py` + `llama-quantize.exe` (`Q4_K_M` / `IQ4_XS`).
 - Package in `modelfiles/` (`num_ctx 16384`, `num_gpu 99`, `temperature 0.0`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_NUM_PARALLEL=1`).
 
