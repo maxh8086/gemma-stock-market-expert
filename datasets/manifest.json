@@ -1,13 +1,19 @@
 {
-  "total_rows": 148,
+  "total_indexed_rows": 2726,
+  "labeled_train_rows": 399,
   "holdout_seq_ids": 150,
   "holdout_overlap": 0,
-  "tasks": {
-    "order_v1": 148
+  "tasks_indexed": {
+    "order_v1": 275,
+    "capacity_v1": 275,
+    "guidance_v1": 275,
+    "concall_v1": 275,
+    "results_v1": 275,
+    "rating_v1": 275,
+    "filing_v1": 275,
+    "corporate": 251,
+    "conclude": 275,
+    "smart_decision": 275
   },
-  "sources": {
-    "finding27": 48,
-    "finding27b": 50,
-    "finding27c": 50
-  }
+  "target_per_task": 275
 }
