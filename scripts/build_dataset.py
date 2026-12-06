@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -77,6 +78,7 @@ def main() -> None:
 
     seen_seqs: set[str] = set()
     rows: list[dict] = []
+    review_rows: list[dict] = []
 
     for split in ("finding27", "finding27b", "finding27c"):
         split_dir = research_dir / split
@@ -130,6 +132,19 @@ def main() -> None:
                         {"role": "assistant", "content": json.dumps(target, ensure_ascii=False)},
                     ],
                 })
+                preview = " ".join(text[:240].split())
+                review_rows.append({
+                    "task": "order_v1",
+                    "source_split": split,
+                    "seq_id": seq_id,
+                    "symbol": item.get("symbol") or "",
+                    "event": event,
+                    "order_value_inr": val_inr if val_inr is not None else "",
+                    "execution_months": months if months is not None else "",
+                    "input_preview": preview,
+                    "target_json": json.dumps(target, ensure_ascii=False),
+                    "holdout_verified": "true",
+                })
 
     overlap = [r["seq_id"] for r in rows if r["seq_id"] in holdout_ids]
     assert not overlap, f"Holdout leak detected: {overlap}"
@@ -140,6 +155,17 @@ def main() -> None:
     with jsonl_path.open("w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    csv_path = out_dir / "dataset_review.csv"
+    fieldnames = [
+        "task", "source_split", "seq_id", "symbol", "event",
+        "order_value_inr", "execution_months", "input_preview",
+        "target_json", "holdout_verified",
+    ]
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(review_rows)
 
     manifest = {
         "total_rows": len(rows),
