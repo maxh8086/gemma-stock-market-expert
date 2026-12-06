@@ -27,3 +27,9 @@
     - **HF Dataset repo** (`<user>/gemma-stock-market-expert-data`): versioned multi-task JSONL + rendered PDF page images (`v1`, `v2`, etc.).
     - **HF Model repo** (`<user>/gemma-stock-market-expert`): `~65 MB` `r=16` LoRA adapter, merged/quantized GGUFs (`Q4_K_M`, `IQ4_XS`), and a model card recording the exact **GitHub commit SHA** + **HF dataset revision** used to train it.
 - **Workflow:** Cloud training (Colab/Kaggle) clones code from GitHub, pulls the dataset from HF Hub, and pushes only the trained LoRA adapter back to HF Hub; local Ollama pulls the quantized build via `ollama pull hf.co/<user>/gemma-stock-market-expert:Q4_K_M`.
+
+## References
+- Repository overview: [`README.md`](../README.md) (https://github.com/maxh8086/gemma-stock-market-expert)
+- Model & task spec: [`docs/MODEL_SPEC.md`](MODEL_SPEC.md)
+- Scripts & Modelfile: [`scripts/build_dataset.py`](../scripts/build_dataset.py), [`scripts/train_unsloth_gemma4_e4b.py`](../scripts/train_unsloth_gemma4_e4b.py), [`scripts/hf_sync.py`](../scripts/hf_sync.py), [`modelfiles/Modelfile.template`](../modelfiles/Modelfile.template)
+- Upstream Market-Scanner baseline log: `Market-Scanner/docs/progress/finding27-fix-regression.md`

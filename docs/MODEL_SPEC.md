@@ -23,3 +23,9 @@
 
 3. **Holdout & Eval:**
    - Zero overlap with `finding27d` (`48` filings) and `finding27e` (`50` filings); recommended initial mix `~500–600` rows (`~150` `order_v1` + `~50–75` per other task), benchmarked apple-to-apple via `score_first.py` against the `41/48` (`85.4%`) / `40/50` (`80.0%`) stock `Q4_K_M` baseline.
+
+## References
+- Repository overview: [`README.md`](../README.md) (https://github.com/maxh8086/gemma-stock-market-expert)
+- Execution & HF sync SOP: [`docs/SOP.md`](SOP.md)
+- Dataset & trainer scripts: [`scripts/build_dataset.py`](../scripts/build_dataset.py), [`scripts/train_unsloth_gemma4_e4b.py`](../scripts/train_unsloth_gemma4_e4b.py), [`scripts/hf_sync.py`](../scripts/hf_sync.py)
+- Upstream Market-Scanner regression log: `Market-Scanner/docs/progress/finding27-fix-regression.md`

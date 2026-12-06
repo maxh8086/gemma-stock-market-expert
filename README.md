@@ -8,4 +8,12 @@ Dedicated dataset, training, quantization, and evaluation repository for fine-tu
 - `scripts/` — Dataset builders, holdout-overlap checkers, Colab/Kaggle Unsloth QLoRA training notebook/script, local `llama.cpp` merge/quantize scripts, and Hugging Face Hub sync helpers.
 - `modelfiles/` — Ollama `Modelfile` templates (`num_ctx 16384`, `num_gpu 99`, `temperature 0.0`).
 - `evals/` — Apple-to-apple benchmark scripts and scorecards vs. stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`).
-- `docs/SOP.md` — End-to-end Standard Operating Procedure from dataset curation to Ollama deployment and HF Hub sync.
+- [`docs/SOP.md`](docs/SOP.md) — End-to-end Standard Operating Procedure from dataset curation to Ollama deployment and HF Hub sync.
+- [`docs/MODEL_SPEC.md`](docs/MODEL_SPEC.md) — Consolidated multi-task architecture, schemas, hardware targets, and holdout rules.
+
+## References
+
+- **GitHub (Code & Docs):** https://github.com/maxh8086/gemma-stock-market-expert
+- **Scripts & Templates:** [`scripts/build_dataset.py`](scripts/build_dataset.py) | [`scripts/train_unsloth_gemma4_e4b.py`](scripts/train_unsloth_gemma4_e4b.py) | [`scripts/hf_sync.py`](scripts/hf_sync.py) | [`modelfiles/Modelfile.template`](modelfiles/Modelfile.template)
+- **Hugging Face Hub (Public):** `<hf_user>/gemma-stock-market-expert-data` (datasets) & `<hf_user>/gemma-stock-market-expert` (LoRA + GGUFs)
+- **Upstream Baseline & Eval Report:** `Market-Scanner/docs/progress/finding27-fix-regression.md` (stock `Q4_K_M`: `41/48` on `finding27d`, `40/50` on `finding27e`)
