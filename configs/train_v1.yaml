@@ -1,0 +1,47 @@
+# Declarative QLoRA Training & LLMOps Release Configuration (v1)
+run_name: gemma-stock-expert-v1.0
+seed: 42
+
+lineage:
+  code_repo: https://github.com/maxh8086/gemma-stock-market-expert
+  base_model: unsloth/gemma-4-E4B-it
+  dataset_repo: maxh8086/gemma-stock-market-expert-data
+  dataset_revision: 55cfb528becd22259ed4be7f0385c549356b66e4
+  prompt_registry: prompts/registry_v1.json
+  audit_report: docs/DATASET_AUDIT_v0.2.2.md
+
+model:
+  load_in_4bit: true
+  finetune_vision_layers: true
+  finetune_language_layers: true
+  finetune_audio_layers: false
+  finetune_video_layers: false
+  lora:
+    r: 16
+    lora_alpha: 16
+    lora_dropout: 0.0
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  save_strategy: epoch
+  eval_strategy: epoch
+  save_total_limit: 3
+  load_best_model_at_end: true
+  early_stopping_patience: 2
+
+packaging:
+  quantization: Q4_K_M
+  ollama_tag: gemma-stock-expert:v1.0-q4_k_m
+  hf_model_repo: maxh8086/gemma-stock-market-expert
+
+eval_gates:
+  finding27d_min_accuracy: 0.90
+  finding27e_min_accuracy: 0.88
+  regime_holdout_min_schema_valid: 1.00
+  regime_holdout_distress_min_mean_risk: 60.0
+  max_warm_latency_sec: 5.0

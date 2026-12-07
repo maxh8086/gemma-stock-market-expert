@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.0] - 2026-12-07
+### Added
+- LLMOps architecture & lifecycle documentation (`docs/LLMOPS_ARCHITECTURE.md`).
+- Declarative QLoRA training & eval-gate config (`configs/train_v1.yaml`) pinning dataset revision `55cfb528becd22259ed4be7f0385c549356b66e4`.
+- Single-source-of-truth task & schema registry (`prompts/registry_v1.json`).
+- Automated Ollama evaluation gate script (`scripts/eval_v1.py`) outputting pass/fail JSON receipts under `evals/`.
+
 ## [0.2.2] - 2026-12-07
 ### Added
 - Resumable batched OpenRouter teacher labeling (`nvidia/nemotron-3-ultra-550b-a55b:free`) across all `5,097` filings (base + 44-stock distress/IBC slice + 86-stock multibagger slice, `0` holdout overlap).
