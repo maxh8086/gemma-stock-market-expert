@@ -5,6 +5,12 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.18] - 2026-12-08
+### Added
+- `requirements.txt` & `scripts/setup_venv.ps1`: Integrated local LLMOps + visualization dependencies (`modal`, `huggingface_hub`, `tensorboard`, `mlflow`, `netron`, `safetensors`).
+- `scripts/export_telemetry_ui.py`: Exports Hugging Face `trainer_state.json` and LoRA safetensor norms into TensorBoard (`logs/tb/`) and MLflow (`mlflow.db`).
+- `docs/LLMOPS_ARCHITECTURE.md` Section 7 & `docs/assets/`: Documented TensorBoard, MLflow, and Netron local UIs with verified `checkpoint-1236` reference screenshots.
+
 ## [0.3.17] - 2026-12-08
 ### Fixed
 - `scripts/train_modal.py`: Explicitly set `HF_HUB_ENABLE_HF_TRANSFER=0` alongside `HF_XET_HIGH_PERFORMANCE=1` to eliminate the deprecated `hf_transfer` FutureWarning.

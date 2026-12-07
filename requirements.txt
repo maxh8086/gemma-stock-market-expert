@@ -1,0 +1,12 @@
+# Local LLMOps, Modal orchestration, Hub sync, and visual telemetry stack
+modal
+huggingface_hub
+pyyaml
+pillow
+pymupdf
+requests
+numpy
+safetensors
+tensorboard
+mlflow
+netron
