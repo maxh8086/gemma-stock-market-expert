@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.11] - 2026-12-07
+### Changed
+- Updated `docs/SOP.md` and `docs/LLMOPS_ARCHITECTURE.md` to reflect all current pipeline decisions: `5,490`-row `11`-task dataset (`55cfb528becd`), `30`-company unseen holdout (`regime_holdout_eval.jsonl`), `clean_datasets.py`/`audit_datasets.py` gate, Modal `H200` `bf16` LoRA (`train_modal.py`), `IQ4_XS` GGUF packaging (`gemma-market-expert:v1.0-iq4_xs`), and `eval_v1.py`.
+
 ## [0.3.10] - 2026-12-07
 ### Fixed
 - `scripts/train_unsloth_gemma4_e4b.ipynb`: Added `try/except` `kaggle_secrets.UserSecretsClient` support (with env & Colab fallbacks) and `CUDA_VISIBLE_DEVICES=0` default in Stage 2 to prevent multi-GPU `cuda:0` vs `cuda:1` tensor split errors on Kaggle `T4 x2`.
