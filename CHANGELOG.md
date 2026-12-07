@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.12] - 2026-12-07
+### Fixed
+- `scripts/train_modal.py`: Moved `from unsloth import FastVisionModel` ahead of `transformers` and `trl` imports so all Unsloth kernel optimizations activate cleanly without warnings.
+
 ## [0.3.11] - 2026-12-07
 ### Changed
 - Updated `docs/SOP.md` and `docs/LLMOPS_ARCHITECTURE.md` to reflect all current pipeline decisions: `5,490`-row `11`-task dataset (`55cfb528becd`), `30`-company unseen holdout (`regime_holdout_eval.jsonl`), `clean_datasets.py`/`audit_datasets.py` gate, Modal `H200` `bf16` LoRA (`train_modal.py`), `IQ4_XS` GGUF packaging (`gemma-market-expert:v1.0-iq4_xs`), and `eval_v1.py`.
