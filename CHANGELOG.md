@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.15] - 2026-12-07
+### Changed
+- `docs/LLMOPS_ARCHITECTURE.md`: Added `How Companies Use It` column to the `Modal` vs. `AWS` vs. `Azure` comparison table.
+
 ## [0.3.14] - 2026-12-07
 ### Added
 - `docs/LLMOPS_ARCHITECTURE.md`: Added Section 6 documenting the `Modal` vs. `AWS` vs. `Azure` enterprise platform & GPU cost comparison.

@@ -65,13 +65,13 @@ Before promoting any fine-tuned `IQ4_XS` GGUF into `Market-Scanner`:
 
 Every layer of this solo/open-weight LLMOps stack maps directly to enterprise **AWS** and **Azure** equivalents for corporate deployment (private VPC/VNet, KMS/Key Vault, and IAM/Entra ID auditability):
 
-| Our Stack | Corporate AWS Equivalent | Corporate Azure Equivalent | Enterprise Purpose |
-|---|---|---|---|
-| **Modal Ephemeral `H200` Container** (`train_modal.py`) | **SageMaker Training Jobs** *(or EKS + Karpenter / AWS Batch)* | **Azure Machine Learning (AML) Jobs / Compute Clusters** *(or AKS)* | Scale-to-zero GPU jobs (`per-second` billing), spot resume checkpoints, private **VPC / VNet**. |
-| **Hugging Face Dataset & Model Hub** | **S3 (versioned) + SageMaker Model Registry** | **Azure Blob / ADLS Gen2 + AML Data Assets & Model Registry** | Versioned datasets & models encrypted with **KMS / Key Vault** and audited via **IAM / Entra ID**. |
-| **`train_v1.yaml` + `eval_v1.py` Gate** | **SageMaker Pipelines** | **Azure ML Pipelines** *(or Azure DevOps / GitHub Actions + AML)* | Automated `Train -> Eval Gate -> Approve` before promotion. |
-| **No-Code Managed Fine-Tuning** | **Amazon Bedrock Fine-Tuning / Custom Model Import** | **Azure AI Foundry (Managed Fine-Tuning)** | Managed LoRA/SFT directly from cloud storage without custom PyTorch/Unsloth scripts. |
-| **Ollama Local Serving** | **SageMaker Endpoints / ECS / EKS** (`vLLM`, `TGI`) | **Azure ML Managed Online Endpoints / Foundry / AKS** (`vLLM`) | Managed autoscaling endpoints behind private networking with telemetry (`CloudWatch` / `Azure Monitor`). |
+| Our Stack | Corporate AWS Equivalent | Corporate Azure Equivalent | Enterprise Purpose | How Companies Use It |
+|---|---|---|---|---|
+| **Modal Ephemeral `H200` Container** (`train_modal.py`) | **SageMaker Training Jobs** *(or EKS + Karpenter / AWS Batch)* | **Azure Machine Learning (AML) Jobs / Compute Clusters** *(or AKS)* | Scale-to-zero GPU jobs (`per-second` billing), spot resume checkpoints, private **VPC / VNet**. | Spin up ephemeral GPU containers from CI/notebooks, read from private cloud storage, resume from spot checkpoints, and tear down at zero idle cost. |
+| **Hugging Face Dataset & Model Hub** | **S3 (versioned) + SageMaker Model Registry** | **Azure Blob / ADLS Gen2 + AML Data Assets & Model Registry** | Versioned datasets & models encrypted with **KMS / Key Vault** and audited via **IAM / Entra ID**. | Store proprietary training splits, LoRA weights, and GGUFs inside private VPC/VNet storage with strict RBAC and regulatory audit trails. |
+| **`train_v1.yaml` + `eval_v1.py` Gate** | **SageMaker Pipelines** | **Azure ML Pipelines** *(or Azure DevOps / GitHub Actions + AML)* | Automated `Train -> Eval Gate -> Approve` before promotion. | Require automated accuracy, schema, and latency checks to pass (`PendingManualApproval -> Approved`) before any model reaches prod. |
+| **No-Code Managed Fine-Tuning** | **Amazon Bedrock Fine-Tuning / Custom Model Import** | **Azure AI Foundry (Managed Fine-Tuning)** | Managed LoRA/SFT directly from cloud storage without custom PyTorch/Unsloth scripts. | Fine-tune approved foundation models without managing GPU clusters or Docker images when standard text/JSON LoRA suffices. |
+| **Ollama Local Serving** | **SageMaker Endpoints / ECS / EKS** (`vLLM`, `TGI`) | **Azure ML Managed Online Endpoints / Foundry / AKS** (`vLLM`) | Managed autoscaling endpoints behind private networking with telemetry (`CloudWatch` / `Azure Monitor`). | Serve quantized weights behind internal load balancers with canary traffic splitting, instant rollback, and latency/error alerts. |
 
 **Cost & GPU Choice Tradeoff:**
 - **Modal (`1x H200` `\$4.99/hr`):** Ideal for solo/R&D — zero quota tickets, instant `1x H200` / `A100` (`~\$1.50` per full `bf16` run).
