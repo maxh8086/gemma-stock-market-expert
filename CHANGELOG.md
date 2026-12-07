@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.1] - 2026-12-07
+### Added
+- `docs/LLMOPS_PLAYBOOK.md`: Comprehensive summary of LLMOps best practices applied in this project plus a reusable Starter Prompt for future domain-specific LLM projects.
+
 ## [0.3.0] - 2026-12-07
 ### Added
 - LLMOps architecture & lifecycle documentation (`docs/LLMOPS_ARCHITECTURE.md`).
