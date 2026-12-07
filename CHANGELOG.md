@@ -5,6 +5,11 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.19] - 2026-12-08
+### Added
+- `scripts/inspect_lora_weights.py` & `docs/assets/lora_weight_analysis.png`: Exact QR-SVD LoRA weight heatmap, Vision vs. Language `||ΔW||_F`, `r=16` entropy rank utilization, and `NaN`/`Inf` diagnostics.
+- `docs/LLMOPS_ARCHITECTURE.md`: Documented MLflow vs. TensorBoard role, Netron `.gguf` use case, and real `H200` `checkpoint-1236` weight/rank analysis.
+
 ## [0.3.18] - 2026-12-08
 ### Added
 - `requirements.txt` & `scripts/setup_venv.ps1`: Integrated local LLMOps + visualization dependencies (`modal`, `huggingface_hub`, `tensorboard`, `mlflow`, `netron`, `safetensors`).

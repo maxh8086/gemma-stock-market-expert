@@ -94,6 +94,17 @@ All open-source local observability tools are installed via [`scripts/setup_venv
 
 - **TensorBoard Scalars:** ![TensorBoard Scalars](assets/tensorboard_v1_h200.png)
 - **MLflow Model Metrics:** ![MLflow Model Metrics](assets/mlflow_v1_h200.png)
-- **Netron LoRA (`r=16`) Graph:** ![Netron LoRA Graph](assets/netron_lora_r16.png)
+### Tooling Choice Clarification (Avoid Redundancy)
+- **Primary Experiment Tracker — MLflow:** Tracks hyperparameters, `eval_v1` pass/fail gates, `trainer_state.json` artifacts, and run-to-run comparisons (`v1` vs. `v2`) cleanly in one UI. *(TensorBoard overlaps on scalar plots and is optional.)*
+- **Graph Viewer — Netron:** Use **Netron** on the final merged/quantized **`IQ4_XS` `.gguf`** (to verify `IQ4_XS` block types & vision projector wiring), not on `.safetensors` LoRA adapters (which are flat weight dictionaries with no computation graph).
+
+### LoRA Weight, Heatmap & Effective-Rank Inspector (`scripts/inspect_lora_weights.py`)
+[`scripts/inspect_lora_weights.py`](../scripts/inspect_lora_weights.py) inspects `adapter_model.safetensors` directly via QR-SVD (exact singular values of `ΔW = B @ A` without materializing full matrices) and outputs [`docs/assets/lora_weight_analysis.png`](assets/lora_weight_analysis.png):
+
+- **Observed `H200` `checkpoint-1236` Diagnostics (`372` LoRA pairs, `0` `NaN`/`Inf`):**
+  - **Vision (`114` pairs):** `mean ||ΔW||_F = 0.3965` — confirms the Vision encoder actively adapted to our `7,383` rendered PDF page PNGs.
+  - **Language (`258` pairs):** `mean ||ΔW||_F = 1.4787` — peak adaptation concentrated in upper transformer MLP `gate_proj` (`layers 32, 33, 38, 39` at `3.97–4.15` Frobenius norm), where domain reasoning and structured JSON formatting live.
+  - **Rank Utilization (`r=16`):** Attention (`k_proj: 11.82`, `o_proj: 11.00`, `v_proj: 9.77`, `q_proj: 9.42`) and `embedding_projection` (`12.69`) / `linear` (`12.76`) utilize ~60–80% of rank `16`, confirming `r=16` is well-sized (neither under-utilized nor bottlenecked).
+- **LoRA Weight & Rank Analysis:** ![LoRA Weight & Rank Analysis](assets/lora_weight_analysis.png)
 
 
