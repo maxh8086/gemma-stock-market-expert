@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.6] - 2026-12-07
+### Fixed
+- `scripts/train_unsloth_gemma4_e4b.ipynb`: Replaced `load_dataset("json")` in Stage 3 with direct JSONL loading so optional `stock_regime_v1` metadata keys (`cohort`, `bundle_seq_ids`) never trigger Arrow `CastError`.
+
 ## [0.3.5] - 2026-12-07
 ### Changed
 - Added explicit Knowledge Distillation & Teacher Pipeline best practices (teacher head-to-head calibration, schema enforcement, reasoning-token control, resumable batching, and no-outcome-leakage rules) to both Part 1 and Step 4 of the Starter Prompt in `docs/LLMOPS_PLAYBOOK.md`.
