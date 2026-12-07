@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.21] - 2026-12-08
+### Changed
+- Renamed model prefix & Ollama tag across `configs/train_v1.yaml`, `scripts/package_gguf_ollama.ps1`, and `scripts/train_modal.py` to `gemma-4-e4b-it-market-expert` (`gemma-4-e4b-it-market-expert:v1.0-iq4_xs`) so the base model & version prefix remain explicit.
+
 ## [0.3.20] - 2026-12-08
 ### Fixed
 - `scripts/train_modal.py` & `scripts/train_unsloth_gemma4_e4b.ipynb`: Passed `imatrix_file=True` to `save_pretrained_gguf(..., quantization_method="iq4_xs")` as required by Unsloth for IQ low-bit quants.

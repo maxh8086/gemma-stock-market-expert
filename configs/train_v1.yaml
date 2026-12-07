@@ -1,5 +1,5 @@
 # Declarative QLoRA Training & LLMOps Release Configuration (v1)
-run_name: gemma-stock-expert-v1.0
+run_name: gemma-4-e4b-it-market-expert-v1.0
 seed: 42
 
 lineage:
@@ -38,7 +38,7 @@ training:
 
 packaging:
   quantization: IQ4_XS
-  ollama_tag: gemma-market-expert:v1.0-iq4_xs
+  ollama_tag: gemma-4-e4b-it-market-expert:v1.0-iq4_xs
   hf_model_repo: maxh8086/gemma-stock-market-expert
 
 eval_gates:
