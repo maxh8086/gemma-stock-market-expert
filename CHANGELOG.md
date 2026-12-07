@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.2] - 2026-12-07
+### Fixed
+- `scripts/train_unsloth_gemma4_e4b.ipynb`: Fixed `tokenizer` -> `processor` `NameError` in Stage 9 save/push, added `snapshot_download(..., revision=DATASET_REV)` so all `7,383` PDF page PNGs are downloaded in cloud notebooks, wired `configs/train_v1.yaml` parameters directly into training, and added Stage 8 inference sanity check + `run_manifest.json` lineage upload.
+
 ## [0.3.1] - 2026-12-07
 ### Added
 - `docs/LLMOPS_PLAYBOOK.md`: Comprehensive summary of LLMOps best practices applied in this project plus a reusable Starter Prompt for future domain-specific LLM projects.
