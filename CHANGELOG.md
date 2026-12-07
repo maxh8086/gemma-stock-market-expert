@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.17] - 2026-12-08
+### Fixed
+- `scripts/train_modal.py`: Explicitly set `HF_HUB_ENABLE_HF_TRANSFER=0` alongside `HF_XET_HIGH_PERFORMANCE=1` to eliminate the deprecated `hf_transfer` FutureWarning.
+
 ## [0.3.16] - 2026-12-07
 ### Changed
 - Switched `configs/train_v1.yaml`, `scripts/train_modal.py`, and `scripts/train_unsloth_gemma4_e4b.ipynb` to mid-epoch step checkpointing (`save_strategy: steps`, `save_steps: 150`, `eval_steps: 150`, `warmup_steps: 50`) so checkpoints save every ~6 min.
