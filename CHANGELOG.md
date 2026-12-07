@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.4] - 2026-12-07
+### Changed
+- Added explicit requirement for sectioned, well-documented Colab/Kaggle `.ipynb` training notebooks to Step 6 of the Reusable Starter Prompt in `docs/LLMOPS_PLAYBOOK.md`.
+
 ## [0.3.3] - 2026-12-07
 ### Changed
 - Expanded Step 6 of the Reusable Starter Prompt in `docs/LLMOPS_PLAYBOOK.md` with explicit resumable checkpointing, persistent storage backup, `3–5` epoch overfitting guardrails, modality/template parity, and post-train sanity checks.

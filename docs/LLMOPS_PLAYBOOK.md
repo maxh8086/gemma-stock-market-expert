@@ -68,6 +68,7 @@ You are an expert LLMOps & Applied ML Engineer. I want to build, fine-tune, eval
    - Write `configs/train_v1.yaml` pinning `(code_sha, dataset_hf_sha, seed, LoRA rank, modalities, eval_gates)`.
    - Use **resumable checkpoints** (`save_strategy="steps"`/`"epoch"`, `save_total_limit=3`, automatic `resume_from_checkpoint` detection, and persistent output dir e.g. Google Drive/HF Hub backup so Colab/Kaggle disconnects lose minutes, not hours).
    - Enable only required modalities (e.g., Vision ON, Audio/Video OFF), cap epochs (`3–5` max for structured JSON with `load_best_model_at_end=True` and `EarlyStoppingCallback`), verify exact `processor` vs `tokenizer` APIs, keep `<think>`/chat templates identical between training and inference, and run a 1-row post-train JSON sanity check before uploading the LoRA adapter + `run_manifest.json`.
+   - Package a reproducible Colab/Kaggle `.ipynb` notebook organized into clear numbered sections/stages, each with descriptive Markdown explanations and inline code comments (verified for valid notebook JSON and cell syntax).
 7. **Automated Eval Gate & Immutable Serving Tags:** Build `eval_v1.py` to gate promotion on accuracy, schema validity, calibration, and latency before tagging (`<model>:v1.0-q4_k_m`) and wiring into the production router with fallback + rollback support.
 
 Start by asking any clarifying questions about my data sources, hardware, and holdout benchmarks, then propose Phase 1 (Baseline + Repo Scaffolding).
