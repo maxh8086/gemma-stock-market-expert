@@ -31,8 +31,9 @@ A practical field guide capturing the **LLMOps engineering practices** applied w
      - `22` PDF mojibake (`\ufffd`) strings, and
      - `47` missing `symbol` metadata rows.
 
-6. **Cost- & Quota-Aware Synthetic Data Pipelines:**
-   - Resumable JSONL/CSV checkpointing per batch, teacher reasoning control (`"reasoning": {"enabled": False}` so reasoning models don't exhaust `max_tokens` returning `None`), and `--batch-size` tuning (`5`–`10`) to finish `5,577` labels cleanly within free daily API quotas.
+6. **Knowledge Distillation & Cost-/Quota-Aware Teacher Pipelines:**
+   - **Head-to-Head Teacher Benchmark First:** Before labeling thousands of rows, run a calibration comparison across candidate teachers (e.g., `gemini-3.5-flash-lite` vs. `nvidia/nemotron-3-ultra-550b-a55b:free` on overlapping rows) and verify schema compliance + deterministic agreement.
+   - **Strict Teacher Rules:** Enforce schema-constrained JSON output, set `"reasoning": {"enabled": False}` on reasoning teachers so `<think>` tokens don't exhaust `max_tokens` returning `None`, batch `5–10` filings/call with automatic single-row fallback on parse errors, save resumable JSONL/CSV checkpoints per batch, and never leak ground-truth outcome tags into teacher prompts.
 
 7. **Single-Source Prompt/Schema Versioning & Deterministic Guardrails:**
    - Versioned contracts (`prompts/registry_v1.json`) prevent train/serve skew (`_v1` -> `_v2` on breaking changes).
@@ -62,7 +63,9 @@ You are an expert LLMOps & Applied ML Engineer. I want to build, fine-tune, eval
 1. **Baseline First:** Benchmark the unmodified base quantized model on a frozen holdout set under exact prod constraints (VRAM, context size, temperature=0). Diagnose failure modes before collecting training data.
 2. **Repo & Separate Lifecycles:** Set up a dedicated Git repo (`VERSION`, `CHANGELOG.md`, PR workflow) separate from the dataset/model registry on Hugging Face Hub (`hf_sync.py`, keeping binaries/secrets out of Git).
 3. **Versioned Task & Schema Registry:** Define strict versioned schemas (`<task>_v1`) in a single registry so training and inference share identical contracts.
-4. **Leakage-Free Dataset & Holdout Splits:** Exclude all eval holdouts at ingestion; enforce entity/company-level splits for classification tasks; build resumable teacher pipelines with quota/batch controls.
+4. **Leakage-Free Dataset, Holdout Splits & Teacher Distillation:**
+   - Exclude all eval holdouts at ingestion; enforce entity/company-level splits for classification tasks; include domain-balanced cohorts (e.g., edge/distress cases alongside top performers).
+   - For LLM knowledge distillation, benchmark candidate teachers on a small overlap slice first, enforce strict JSON schemas matching inference, disable hidden reasoning tokens (`reasoning: {enabled: false}`) where they truncate JSON, use resumable per-batch checkpoints with single-item fallback + daily quota tracking, and never leak ground-truth labels into teacher prompts.
 5. **Audit Before Clean, Clean Before Split:** Run a read-only audit first (JSON validity, schema enums, image `PIL.Image.verify()`, text mojibake, leakage checks), document all anomalies before fixing, clean deterministically, then create stratified `train` / `validation` splits and pin the immutable HF commit SHA.
 6. **Declarative Config & Resumable, Guardrailed Training:**
    - Write `configs/train_v1.yaml` pinning `(code_sha, dataset_hf_sha, seed, LoRA rank, modalities, eval_gates)`.

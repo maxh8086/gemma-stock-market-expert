@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.5] - 2026-12-07
+### Changed
+- Added explicit Knowledge Distillation & Teacher Pipeline best practices (teacher head-to-head calibration, schema enforcement, reasoning-token control, resumable batching, and no-outcome-leakage rules) to both Part 1 and Step 4 of the Starter Prompt in `docs/LLMOPS_PLAYBOOK.md`.
+
 ## [0.3.4] - 2026-12-07
 ### Changed
 - Added explicit requirement for sectioned, well-documented Colab/Kaggle `.ipynb` training notebooks to Step 6 of the Reusable Starter Prompt in `docs/LLMOPS_PLAYBOOK.md`.
