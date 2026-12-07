@@ -1,0 +1,31 @@
+{
+  "total_indexed_rows": 5097,
+  "labeled_train_rows": 5097,
+  "holdout_seq_ids": 150,
+  "holdout_overlap": 0,
+  "tasks_indexed": {
+    "order_v1": 388,
+    "capacity_v1": 363,
+    "guidance_v1": 695,
+    "concall_v1": 694,
+    "results_v1": 879,
+    "rating_v1": 536,
+    "filing_v1": 741,
+    "corporate": 251,
+    "conclude": 275,
+    "smart_decision": 275
+  },
+  "target_per_task": 275,
+  "tasks_labeled": {
+    "order_v1": 388,
+    "corporate": 251,
+    "conclude": 275,
+    "smart_decision": 275,
+    "capacity_v1": 363,
+    "guidance_v1": 695,
+    "concall_v1": 694,
+    "results_v1": 879,
+    "rating_v1": 536,
+    "filing_v1": 741
+  }
+}

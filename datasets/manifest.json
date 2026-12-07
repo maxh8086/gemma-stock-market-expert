@@ -1,25 +1,103 @@
 {
-  "total_indexed_rows": 2726,
-  "labeled_train_rows": 949,
+  "total_indexed_rows": 5097,
+  "labeled_train_rows": 5490,
   "holdout_seq_ids": 150,
   "holdout_overlap": 0,
   "tasks_indexed": {
-    "order_v1": 275,
-    "capacity_v1": 275,
-    "guidance_v1": 275,
-    "concall_v1": 275,
-    "results_v1": 275,
-    "rating_v1": 275,
-    "filing_v1": 275,
+    "order_v1": 388,
+    "capacity_v1": 363,
+    "guidance_v1": 695,
+    "concall_v1": 694,
+    "results_v1": 879,
+    "rating_v1": 536,
+    "filing_v1": 741,
     "corporate": 251,
     "conclude": 275,
     "smart_decision": 275
   },
   "target_per_task": 275,
   "tasks_labeled": {
-    "order_v1": 148,
+    "order_v1": 388,
     "corporate": 251,
     "conclude": 275,
-    "smart_decision": 275
+    "smart_decision": 275,
+    "capacity_v1": 363,
+    "guidance_v1": 695,
+    "concall_v1": 694,
+    "results_v1": 879,
+    "rating_v1": 536,
+    "filing_v1": 741,
+    "stock_regime_v1": 393
+  },
+  "regime_holdout_eval_rows": 87,
+  "split_train_rows": 4938,
+  "split_validation_rows": 552,
+  "split_by_task": {
+    "capacity_v1": {
+      "train": 326,
+      "validation": 37,
+      "train_with_images": 325,
+      "val_with_images": 36
+    },
+    "concall_v1": {
+      "train": 625,
+      "validation": 69,
+      "train_with_images": 625,
+      "val_with_images": 69
+    },
+    "conclude": {
+      "train": 247,
+      "validation": 28,
+      "train_with_images": 0,
+      "val_with_images": 0
+    },
+    "corporate": {
+      "train": 226,
+      "validation": 25,
+      "train_with_images": 0,
+      "val_with_images": 0
+    },
+    "filing_v1": {
+      "train": 666,
+      "validation": 75,
+      "train_with_images": 663,
+      "val_with_images": 74
+    },
+    "guidance_v1": {
+      "train": 625,
+      "validation": 70,
+      "train_with_images": 611,
+      "val_with_images": 68
+    },
+    "order_v1": {
+      "train": 349,
+      "validation": 39,
+      "train_with_images": 349,
+      "val_with_images": 39
+    },
+    "rating_v1": {
+      "train": 481,
+      "validation": 55,
+      "train_with_images": 481,
+      "val_with_images": 54
+    },
+    "results_v1": {
+      "train": 792,
+      "validation": 87,
+      "train_with_images": 761,
+      "val_with_images": 84
+    },
+    "smart_decision": {
+      "train": 247,
+      "validation": 28,
+      "train_with_images": 0,
+      "val_with_images": 0
+    },
+    "stock_regime_v1": {
+      "train": 354,
+      "validation": 39,
+      "train_with_images": 0,
+      "val_with_images": 0
+    }
   }
 }

@@ -1,13 +1,14 @@
-"""Cloud GPU (Colab T4 / Kaggle 2x T4 / Modal L4) Unsloth QLoRA trainer for gemma-4-E4B-it."""
+"""Cloud GPU (Colab T4 / Kaggle 2x T4 / Modal L4) Unsloth Vision+Text QLoRA trainer for gemma-4-E4B-it."""
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset-repo", required=True, help="e.g. <user>/gemma-stock-market-expert-data")
+    parser.add_argument("--dataset-repo", required=True, help="e.g. maxh8086/gemma-stock-market-expert-data")
     parser.add_argument("--output-dir", default="outputs/gemma4_e4b_r16_lora")
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--lr", type=float, default=2e-4)
@@ -17,9 +18,11 @@ def main() -> None:
 
     import torch
     from datasets import load_dataset
+    from PIL import Image
+    from transformers import EarlyStoppingCallback
     from trl import SFTConfig, SFTTrainer
     from unsloth import FastVisionModel
-    from unsloth.chat_templates import get_chat_template
+    from unsloth.trainer import UnslothVisionDataCollator
 
     model, processor = FastVisionModel.from_pretrained(
         "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
@@ -40,35 +43,41 @@ def main() -> None:
         bias="none",
     )
 
-    tokenizer = get_chat_template(processor.tokenizer, chat_template="gemma-4")
-    ds = load_dataset(args.dataset_repo, split="train")
+    FastVisionModel.for_training(model)
+    ds_dict = load_dataset(args.dataset_repo)
+    if "validation" in ds_dict:
+        raw_train, raw_eval = ds_dict["train"], ds_dict["validation"]
+    else:
+        split_ds = ds_dict["train"].train_test_split(test_size=0.1, seed=42)
+        raw_train, raw_eval = split_ds["train"], split_ds["test"]
 
-    def _format(example):
-        text = tokenizer.apply_chat_template(
-            example["messages"],
-            tokenize=False,
-            add_generation_prompt=False,
-            enable_thinking=False,
-        )
-        return {"text": text}
+    def _to_vision_messages(example):
+        user_text = example["messages"][0]["content"]
+        assistant_text = example["messages"][-1]["content"]
+        content = []
+        for img_path in (example.get("image_paths") or []):
+            if img_path and os.path.exists(img_path):
+                content.append({"type": "image", "image": Image.open(img_path).convert("RGB")})
+        content.append({"type": "text", "text": user_text})
+        return {
+            "messages": [
+                {"role": "user", "content": content},
+                {"role": "assistant", "content": [{"type": "text", "text": assistant_text}]},
+            ]
+        }
 
-    ds = ds.map(_format)
-    split_ds = ds.train_test_split(test_size=0.1, seed=42)
-    train_dataset = split_ds["train"]
-    eval_dataset = split_ds["test"]
+    train_dataset = [_to_vision_messages(ex) for ex in raw_train]
+    eval_dataset = [_to_vision_messages(ex) for ex in raw_eval]
     use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-
-    from transformers import EarlyStoppingCallback
-    import glob
 
     trainer = SFTTrainer(
         model=model,
-        processing_class=tokenizer,
+        tokenizer=processor,
+        data_collator=UnslothVisionDataCollator(model, processor),
         train_dataset=train_dataset,
         eval_dataset=eval_dataset,
         args=SFTConfig(
             output_dir=args.output_dir,
-            dataset_text_field="text",
             per_device_train_batch_size=1,
             gradient_accumulation_steps=4,
             num_train_epochs=args.epochs,
@@ -83,6 +92,9 @@ def main() -> None:
             save_total_limit=3,
             load_best_model_at_end=True,
             metric_for_best_model="eval_loss",
+            remove_unused_columns=False,
+            dataset_text_field="",
+            dataset_kwargs={"skip_prepare_dataset": True},
             report_to="none",
         ),
         callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
@@ -92,12 +104,13 @@ def main() -> None:
     trainer.train(resume_from_checkpoint=has_ckpt)
     os.makedirs(args.output_dir, exist_ok=True)
     model.save_pretrained(args.output_dir)
-    tokenizer.save_pretrained(args.output_dir)
-    print(f"Saved LoRA adapter to {args.output_dir}")
+    processor.save_pretrained(args.output_dir)
+    print(f"Saved Vision+Text LoRA adapter to {args.output_dir}")
 
     if args.push_to_hub:
         model.push_to_hub(args.push_to_hub, private=False)
-        tokenizer.push_to_hub(args.push_to_hub, private=False)
+        processor.save_pretrained(args.output_dir)
+        processor.push_to_hub(args.push_to_hub, private=False)
         print(f"Pushed LoRA adapter to https://huggingface.co/{args.push_to_hub}")
 
 

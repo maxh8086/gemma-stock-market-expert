@@ -1,0 +1,13 @@
+{
+  "total_distress_rows": 656,
+  "counts": {
+    "capacity_v1": 9,
+    "guidance_v1": 104,
+    "concall_v1": 79,
+    "results_v1": 257,
+    "rating_v1": 49,
+    "filing_v1": 137,
+    "order_v1": 21
+  },
+  "holdout_overlap": 0
+}

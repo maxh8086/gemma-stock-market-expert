@@ -1,0 +1,45 @@
+{
+  "eval_symbols": {
+    "distress": [
+      "BCG",
+      "CGPOWER",
+      "PCJEWELLER",
+      "UNITECH",
+      "SUZLON",
+      "GITANJALI",
+      "FEL",
+      "PUNJLLOYD"
+    ],
+    "multibagger": [
+      "BEL",
+      "SIEMENS",
+      "KAYNES",
+      "HBLENGINE",
+      "HAL",
+      "SKYGOLD",
+      "KPITTECH",
+      "PERSISTENT",
+      "CDSL",
+      "GRAVITA",
+      "OLECTRA",
+      "LLOYDSENGG",
+      "AURIONPRO",
+      "RVNL"
+    ],
+    "neutral": [
+      "TITAN",
+      "ULTRACEMCO",
+      "GRASIM",
+      "POWERGRID",
+      "ASIANPAINT",
+      "BRITANNIA",
+      "AXISBANK",
+      "SUNPHARMA"
+    ]
+  },
+  "train_counts": {
+    "distress": 36,
+    "multibagger": 74,
+    "neutral": 22
+  }
+}
