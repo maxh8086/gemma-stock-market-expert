@@ -19,6 +19,9 @@ hf_token*
 datasets/raw/
 datasets/images/
 datasets/*.jsonl
+logs/
+mlruns/
+mlflow.db
 __pycache__/
 *.pyc
 .DS_Store

@@ -78,3 +78,22 @@ Every layer of this solo/open-weight LLMOps stack maps directly to enterprise **
 - **AWS (`P5`/`P5e`):** `H100`/`H200` are primarily `8x GPU` nodes (`~\$63–\$98/hr`), with single-GPU `L4`/`A10G` (`G6`/`G5`) at `~\$0.80–\$1.20/hr`.
 - **Azure (`NDv5` / `NC40ads_H100_v5`):** Offers both `8x H200` and single `1x H100` VMs (requires enterprise GPU quota approval).
 
+---
+
+## 7. Local Telemetry, Gradients & Weight Visualization (`TensorBoard`, `MLflow`, `Netron`)
+
+All open-source local observability tools are installed via [`scripts/setup_venv.ps1`](../scripts/setup_venv.ps1) / [`requirements.txt`](../requirements.txt) and populated from Modal `checkpoint-*` artifacts via [`scripts/export_telemetry_ui.py`](../scripts/export_telemetry_ui.py):
+
+| Tool | Local URL | What It Visualizes | Launch Command |
+|---|---|---|---|
+| **TensorBoard** | `http://127.0.0.1:6006` | Step-by-step `train/loss`, `eval_loss`, `grad_norm`, `learning_rate`, and LoRA norm scalars. | `.\.venv\Scripts\tensorboard.exe --logdir logs/tb --host 127.0.0.1 --port 6006` |
+| **MLflow** | `http://127.0.0.1:5000` | Experiment runs (`gemma-market-expert`), hyperparams, metrics, and `trainer_state.json` artifacts (`sqlite:///mlflow.db`). | `.\.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000` |
+| **Netron** | `http://127.0.0.1:8088` | Interactive tensor graph of `adapter_model.safetensors` (`r=16` `lora_A`/`lora_B` shapes) and quantized GGUFs. | `.\.venv\Scripts\python.exe -c "import netron; netron.start('logs/ckpt1236/adapter_model.safetensors', address=('127.0.0.1', 8088), browse=False)"` |
+
+### Reference Screenshots (`v1.0` `H200` `checkpoint-1236` — `loss=0.2402`, `eval_loss=0.2877`, `grad_norm=0.2221`)
+
+- **TensorBoard Scalars:** ![TensorBoard Scalars](assets/tensorboard_v1_h200.png)
+- **MLflow Model Metrics:** ![MLflow Model Metrics](assets/mlflow_v1_h200.png)
+- **Netron LoRA (`r=16`) Graph:** ![Netron LoRA Graph](assets/netron_lora_r16.png)
+
+
