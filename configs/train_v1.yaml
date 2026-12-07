@@ -35,8 +35,8 @@ training:
   early_stopping_patience: 2
 
 packaging:
-  quantization: Q4_K_M
-  ollama_tag: gemma-stock-expert:v1.0-q4_k_m
+  quantization: IQ4_XS
+  ollama_tag: gemma-market-expert:v1.0-iq4_xs
   hf_model_repo: maxh8086/gemma-stock-market-expert
 
 eval_gates:
