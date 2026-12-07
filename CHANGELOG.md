@@ -5,6 +5,11 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.16] - 2026-12-07
+### Changed
+- Switched `configs/train_v1.yaml`, `scripts/train_modal.py`, and `scripts/train_unsloth_gemma4_e4b.ipynb` to mid-epoch step checkpointing (`save_strategy: steps`, `save_steps: 150`, `eval_steps: 150`, `warmup_steps: 50`) so checkpoints save every ~6 min.
+- Increased Modal `H200` timeout to `3h` (`60 * 180`) and added `VolumeCommitCallback` (`cache_vol.commit()` in `on_save`) so checkpoints persist immediately without affecting any active Modal container.
+
 ## [0.3.15] - 2026-12-07
 ### Changed
 - `docs/LLMOPS_ARCHITECTURE.md`: Added `How Companies Use It` column to the `Modal` vs. `AWS` vs. `Azure` comparison table.

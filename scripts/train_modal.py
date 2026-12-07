@@ -31,7 +31,7 @@ image = (
 @app.function(
     image=image,
     gpu="H200",
-    timeout=60 * 90,
+    timeout=60 * 180,
     volumes={"/cache": cache_vol},
     secrets=[modal.Secret.from_name("gemma-hf-secret")],
 )
@@ -47,7 +47,7 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
     from unsloth.trainer import UnslothVisionDataCollator
     from huggingface_hub import HfApi, login, snapshot_download
     from PIL import Image
-    from transformers import EarlyStoppingCallback
+    from transformers import EarlyStoppingCallback, TrainerCallback
     from trl import SFTConfig, SFTTrainer
 
     hf_token = os.environ.get("GEMMA_HF_TOKEN") or os.environ.get("HF_TOKEN")
@@ -140,6 +140,10 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
             for r in self._rows:
                 yield to_vision(r)
 
+    class VolumeCommitCallback(TrainerCallback):
+        def on_save(self, args, state, control, **kwargs):
+            cache_vol.commit()
+
     t_cfg = cfg["training"]
     trainer = SFTTrainer(
         model=model,
@@ -160,7 +164,9 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
             max_length=2048,
             logging_steps=10,
             eval_strategy=t_cfg["eval_strategy"],
+            eval_steps=t_cfg["eval_steps"],
             save_strategy=t_cfg["save_strategy"],
+            save_steps=t_cfg["save_steps"],
             save_total_limit=t_cfg["save_total_limit"],
             load_best_model_at_end=True,
             metric_for_best_model="eval_loss",
@@ -170,7 +176,10 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
             seed=cfg["seed"],
             report_to="none",
         ),
-        callbacks=[EarlyStoppingCallback(early_stopping_patience=t_cfg["early_stopping_patience"])],
+        callbacks=[
+            EarlyStoppingCallback(early_stopping_patience=t_cfg["early_stopping_patience"]),
+            VolumeCommitCallback(),
+        ],
     )
 
     has_ckpt = bool(glob.glob(os.path.join(out_dir, "checkpoint-*")))
