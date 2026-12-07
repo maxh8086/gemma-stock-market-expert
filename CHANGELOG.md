@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.13] - 2026-12-07
+### Fixed
+- `scripts/train_modal.py`: Replaced `warmup_ratio` (removed in `transformers 5.17`) with `warmup_steps=50` and mounted a persistent `modal.Volume` (`gemma-market-cache`) for dataset PNGs, HF weights, and epoch checkpoints so restarts don't re-download 7,386 files.
+
 ## [0.3.12] - 2026-12-07
 ### Fixed
 - `scripts/train_modal.py`: Moved `from unsloth import FastVisionModel` ahead of `transformers` and `trl` imports so all Unsloth kernel optimizations activate cleanly without warnings.

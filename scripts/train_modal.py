@@ -6,6 +6,7 @@ import modal
 
 APP_NAME = "gemma-market-expert-h200"
 app = modal.App(APP_NAME)
+cache_vol = modal.Volume.from_name("gemma-market-cache", create_if_missing=True)
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -23,6 +24,7 @@ image = (
         "transformers",
         "accelerate",
     )
+    .env({"HF_HOME": "/cache/hf", "HF_XET_HIGH_PERFORMANCE": "1"})
 )
 
 
@@ -30,6 +32,7 @@ image = (
     image=image,
     gpu="H200",
     timeout=60 * 90,
+    volumes={"/cache": cache_vol},
     secrets=[modal.Secret.from_name("gemma-hf-secret")],
 )
 def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> dict:
@@ -64,20 +67,23 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
     ds_repo = cfg["lineage"]["dataset_repo"]
     ds_rev = cfg["lineage"]["dataset_revision"]
     model_repo = cfg["packaging"]["hf_model_repo"]
-    out_dir = "outputs/gemma-market-expert-v1"
+    ds_dir = f"/cache/datasets/{ds_rev[:8]}"
+    out_dir = "/cache/outputs/gemma-market-expert-v1"
     git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
-    snapshot_download(
-        repo_id=ds_repo,
-        repo_type="dataset",
-        revision=ds_rev,
-        local_dir="datasets",
-        allow_patterns=["train.jsonl", "validation.jsonl", "images/*.png", "manifest.json"],
-    )
+    if not os.path.exists(os.path.join(ds_dir, "train.jsonl")):
+        snapshot_download(
+            repo_id=ds_repo,
+            repo_type="dataset",
+            revision=ds_rev,
+            local_dir=ds_dir,
+            allow_patterns=["train.jsonl", "validation.jsonl", "images/*.png", "manifest.json"],
+        )
+        cache_vol.commit()
 
-    with open("datasets/train.jsonl", "r", encoding="utf-8") as f:
+    with open(os.path.join(ds_dir, "train.jsonl"), "r", encoding="utf-8") as f:
         raw_train = [json.loads(l) for l in f if l.strip()]
-    with open("datasets/validation.jsonl", "r", encoding="utf-8") as f:
+    with open(os.path.join(ds_dir, "validation.jsonl"), "r", encoding="utf-8") as f:
         raw_eval = [json.loads(l) for l in f if l.strip()]
 
     # Full bf16 LoRA on H200 (141 GB VRAM) avoids 4-bit quantization noise before IQ4_XS export
@@ -107,7 +113,7 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
     def to_vision(ex: dict) -> dict:
         content = []
         for img_path in (ex.get("image_paths") or [])[:2]:
-            local_p = img_path if os.path.exists(img_path) else os.path.join("datasets", img_path)
+            local_p = img_path if os.path.exists(img_path) else os.path.join(ds_dir, img_path)
             if os.path.exists(local_p):
                 im = Image.open(local_p).convert("RGB")
                 im.thumbnail((1024, 1024))
@@ -148,7 +154,7 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
             num_train_epochs=t_cfg["num_train_epochs"],
             learning_rate=t_cfg["learning_rate"],
             lr_scheduler_type=t_cfg["lr_scheduler_type"],
-            warmup_ratio=t_cfg["warmup_ratio"],
+            warmup_steps=50,
             optim="adamw_torch_fused",
             bf16=True,
             max_length=2048,
@@ -169,6 +175,7 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
 
     has_ckpt = bool(glob.glob(os.path.join(out_dir, "checkpoint-*")))
     stats = trainer.train(resume_from_checkpoint=has_ckpt)
+    cache_vol.commit()
 
     lora_dir = os.path.join(out_dir, "lora")
     model.save_pretrained(lora_dir)
