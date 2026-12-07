@@ -40,12 +40,12 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
 
     import torch
     import yaml
+    from unsloth import FastVisionModel  # Must be imported before transformers/trl/peft
+    from unsloth.trainer import UnslothVisionDataCollator
     from huggingface_hub import HfApi, login, snapshot_download
     from PIL import Image
     from transformers import EarlyStoppingCallback
     from trl import SFTConfig, SFTTrainer
-    from unsloth import FastVisionModel
-    from unsloth.trainer import UnslothVisionDataCollator
 
     hf_token = os.environ.get("GEMMA_HF_TOKEN") or os.environ.get("HF_TOKEN")
     if hf_token:
