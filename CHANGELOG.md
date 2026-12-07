@@ -5,6 +5,11 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.20] - 2026-12-08
+### Fixed
+- `scripts/train_modal.py` & `scripts/train_unsloth_gemma4_e4b.ipynb`: Passed `imatrix_file=True` to `save_pretrained_gguf(..., quantization_method="iq4_xs")` as required by Unsloth for IQ low-bit quants.
+- `scripts/train_modal.py`: Added `export_cached_lora_gguf` (`--export-only` on `A10G` `\$0.99/hr`) to convert already-trained `/cache/outputs/gemma-market-expert-v1/lora` to `IQ4_XS` GGUF and push to `maxh8086/gemma-stock-market-expert` without re-training.
+
 ## [0.3.19] - 2026-12-08
 ### Added
 - `scripts/inspect_lora_weights.py` & `docs/assets/lora_weight_analysis.png`: Exact QR-SVD LoRA weight heatmap, Vision vs. Language `||ΔW||_F`, `r=16` entropy rank utilization, and `NaN`/`Inf` diagnostics.

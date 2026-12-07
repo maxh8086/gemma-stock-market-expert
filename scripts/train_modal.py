@@ -191,7 +191,11 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
     processor.save_pretrained(lora_dir)
 
     gguf_dir = os.path.join(out_dir, "gguf")
-    model.save_pretrained_gguf(gguf_dir, processor, quantization_method=quant_method)
+    save_kw = {"quantization_method": quant_method}
+    if quant_method.lower().startswith("iq"):
+        save_kw["imatrix_file"] = True
+    model.save_pretrained_gguf(gguf_dir, processor, **save_kw)
+    cache_vol.commit()
 
     manifest = {
         "run_name": cfg["run_name"],
@@ -226,6 +230,99 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
     return manifest
 
 
+@app.function(
+    image=image,
+    gpu="A10G",
+    timeout=60 * 30,
+    volumes={"/cache": cache_vol},
+    secrets=[modal.Secret.from_name("gemma-hf-secret")],
+)
+def export_cached_lora_gguf(quant_method: str = "iq4_xs") -> dict:
+    """Merge already-trained LoRA from /cache, quantize (with imatrix for IQ4_XS), and push to HF."""
+    import json
+    import subprocess
+    from datetime import datetime, timezone
+
+    import torch
+    import yaml
+    from unsloth import FastVisionModel
+    from huggingface_hub import HfApi, login
+
+    hf_token = os.environ.get("GEMMA_HF_TOKEN") or os.environ.get("HF_TOKEN")
+    if hf_token:
+        login(token=hf_token)
+
+    repo_dir = "/root/gemma-stock-market-expert"
+    if not os.path.exists(repo_dir):
+        subprocess.run(
+            ["git", "clone", "https://github.com/maxh8086/gemma-stock-market-expert.git", repo_dir],
+            check=True,
+        )
+    os.chdir(repo_dir)
+    with open("configs/train_v1.yaml", "r", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+
+    out_dir = "/cache/outputs/gemma-market-expert-v1"
+    lora_dir = os.path.join(out_dir, "lora")
+    gguf_dir = os.path.join(out_dir, "gguf")
+    os.makedirs(gguf_dir, exist_ok=True)
+    ds_rev = cfg["lineage"]["dataset_revision"]
+    model_repo = cfg["packaging"]["hf_model_repo"]
+    git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+
+    model, processor = FastVisionModel.from_pretrained(
+        lora_dir,
+        max_seq_length=2048,
+        load_in_4bit=False,
+        dtype=torch.bfloat16,
+    )
+    save_kw = {"quantization_method": quant_method}
+    if quant_method.lower().startswith("iq"):
+        save_kw["imatrix_file"] = True
+    model.save_pretrained_gguf(gguf_dir, processor, **save_kw)
+    cache_vol.commit()
+
+    state_path = os.path.join(out_dir, "checkpoint-1854", "trainer_state.json")
+    metrics = {}
+    if os.path.exists(state_path):
+        st = json.loads(open(state_path, encoding="utf-8").read())
+        metrics = {"global_step": st.get("global_step"), "last_log": (st.get("log_history") or [{}])[-1]}
+
+    manifest = {
+        "run_name": cfg["run_name"],
+        "gpu": "H200-train + A10G-export",
+        "bf16_lora": True,
+        "quant_method": quant_method,
+        "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "code_git_sha": git_sha,
+        "dataset_revision": ds_rev,
+        "metrics": metrics,
+    }
+    with open(os.path.join(gguf_dir, "run_manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    if hf_token:
+        api = HfApi(token=hf_token)
+        api.create_repo(repo_id=model_repo, repo_type="model", private=False, exist_ok=True)
+        api.upload_folder(
+            folder_path=lora_dir,
+            path_in_repo="lora",
+            repo_id=model_repo,
+            repo_type="model",
+            commit_message=f"feat(weights): upload v1 H200 bf16 LoRA ({ds_rev[:8]})",
+        )
+        api.upload_folder(
+            folder_path=gguf_dir,
+            repo_id=model_repo,
+            repo_type="model",
+            commit_message=f"feat(gguf): upload gemma-market-expert {quant_method} GGUF",
+        )
+    return manifest
+
+
 @app.local_entrypoint()
-def main(quant: str = "iq4_xs", bf16_lora: bool = True) -> None:
-    print(train_and_export.remote(quant_method=quant, bf16_lora=bf16_lora))
+def main(quant: str = "iq4_xs", bf16_lora: bool = True, export_only: bool = False) -> None:
+    if export_only:
+        print(export_cached_lora_gguf.remote(quant_method=quant))
+    else:
+        print(train_and_export.remote(quant_method=quant, bf16_lora=bf16_lora))
