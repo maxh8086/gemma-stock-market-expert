@@ -9,10 +9,10 @@ param(
     [string]$LoraDir = ".\weights\gemma4_e4b_r16_lora",
     [string]$MergedDir = ".\weights\gemma4_e4b_merged",
     [string]$OutDir = ".\weights",
-    [string]$ModelPrefix = "gemma-market-expert",
+    [string]$ModelPrefix = "gemma-4-e4b-it-market-expert",
     [ValidateSet("Q4_K_M", "IQ4_XS")]
     [string]$Quant = "IQ4_XS",
-    [string]$OllamaModelName = "gemma-market-expert:v1.0-iq4_xs",
+    [string]$OllamaModelName = "gemma-4-e4b-it-market-expert:v1.0-iq4_xs",
     [string]$ImatrixFile = "",
     [string]$HfUser = "maxh8086",
     [string]$DatasetRev = "55cfb528becd22259ed4be7f0385c549356b66e4",

@@ -225,7 +225,7 @@ def train_and_export(quant_method: str = "iq4_xs", bf16_lora: bool = True) -> di
             folder_path=gguf_dir,
             repo_id=model_repo,
             repo_type="model",
-            commit_message=f"feat(gguf): upload gemma-market-expert {quant_method} GGUF",
+            commit_message=f"feat(gguf): upload gemma-4-e4b-it-market-expert {quant_method} GGUF",
         )
     return manifest
 
@@ -315,7 +315,7 @@ def export_cached_lora_gguf(quant_method: str = "iq4_xs") -> dict:
             folder_path=gguf_dir,
             repo_id=model_repo,
             repo_type="model",
-            commit_message=f"feat(gguf): upload gemma-market-expert {quant_method} GGUF",
+            commit_message=f"feat(gguf): upload gemma-4-e4b-it-market-expert {quant_method} GGUF",
         )
     return manifest
 
