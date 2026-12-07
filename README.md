@@ -4,10 +4,13 @@ Dedicated dataset, training, quantization, and evaluation repository for fine-tu
 
 ## Structure
 
-- `datasets/` — Curated multi-task training & validation JSONL files (`order_v1`, `capacity_v1`, `guidance_v1`, `conclude`, `corporate`, `smart_decision`, `concall_v1`, `results_v1`, `rating_v1`, `filing_v1`), strictly disjoint from `finding27d` (`48`) and `finding27e` (`50`) holdouts.
-- `scripts/` — Dataset builders, holdout-overlap checkers, Colab/Kaggle Unsloth QLoRA training notebook/script, local `llama.cpp` merge/quantize scripts, and Hugging Face Hub sync helpers.
+- `datasets/` — Audited `5,490`-row multi-task train/val split (`11` tasks including `stock_regime_v1`) + `87` unseen-company `regime_holdout_eval.jsonl` rows, strictly disjoint from `finding27d` (`48`), `finding27e` (`50`), and `finding27f` (`50`) holdouts.
+- `configs/` & `prompts/` — Declarative LLMOps training config ([`configs/train_v1.yaml`](configs/train_v1.yaml)) and versioned task/schema registry ([`prompts/registry_v1.json`](prompts/registry_v1.json)).
+- `scripts/` — Dataset builders, cleanup & audit gates ([`scripts/audit_datasets.py`](scripts/audit_datasets.py)), automated Ollama eval gate ([`scripts/eval_v1.py`](scripts/eval_v1.py)), Colab/Kaggle Unsloth QLoRA training notebook/script, local `llama.cpp` merge/quantize scripts, and HF Hub sync helpers.
 - `modelfiles/` — Ollama `Modelfile` templates (default Ollama context window, `num_gpu 99`, `temperature 0.0`).
-- `evals/` — Apple-to-apple benchmark scripts and scorecards vs. stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`).
+- `evals/` — Apple-to-apple benchmark scripts and JSON receipts vs. stock `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`41/48` on `finding27d`, `40/50` on `finding27e`).
+- [`docs/LLMOPS_ARCHITECTURE.md`](docs/LLMOPS_ARCHITECTURE.md) — End-to-end LLMOps lineage, versioning, eval gate, and rollback architecture.
+- [`docs/DATASET_AUDIT_v0.2.2.md`](docs/DATASET_AUDIT_v0.2.2.md) — Pre-training dataset audit log, fixes applied, and leakage verification.
 - [`docs/SOP.md`](docs/SOP.md) — End-to-end Standard Operating Procedure from dataset curation to Ollama deployment and HF Hub sync.
 - [`docs/MODEL_SPEC.md`](docs/MODEL_SPEC.md) — Consolidated multi-task architecture, schemas, hardware targets, and holdout rules.
 

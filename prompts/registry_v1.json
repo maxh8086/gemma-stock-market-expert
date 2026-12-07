@@ -1,0 +1,85 @@
+{
+  "registry_version": "1.0.0",
+  "dataset_revision": "55cfb528becd22259ed4be7f0385c549356b66e4",
+  "policy": "Immutable versioned task contracts. Never mutate an existing task schema silently; bump _v1 -> _v2 on breaking changes.",
+  "tasks": {
+    "order_v1": {
+      "modality": "text+image",
+      "train": 349,
+      "validation": 39,
+      "source": "Market-Scanner/scanner/llm.py",
+      "description": "Order book, L1, cancellation, and buyer-role disambiguation with MW/GW guardrails."
+    },
+    "capacity_v1": {
+      "modality": "text+image",
+      "train": 326,
+      "validation": 37,
+      "source": "scripts/label_dataset.py",
+      "description": "Existing vs. proposed capacity, units, capex INR Cr, and commissioning target extraction."
+    },
+    "guidance_v1": {
+      "modality": "text+image",
+      "train": 625,
+      "validation": 70,
+      "source": "scripts/label_dataset.py",
+      "description": "Management revenue/margin guidance quotes, periods, and tone."
+    },
+    "concall_v1": {
+      "modality": "text+image",
+      "train": 625,
+      "validation": 69,
+      "source": "scripts/label_dataset.py",
+      "description": "Earnings call demand outlook, margin/capex commentary, key risks, and tone."
+    },
+    "results_v1": {
+      "modality": "text+image",
+      "train": 792,
+      "validation": 87,
+      "source": "scripts/label_dataset.py",
+      "description": "Financial statements (standalone/consolidated, audited/unaudited/limited review) and auditor qualifications."
+    },
+    "rating_v1": {
+      "modality": "text+image",
+      "train": 481,
+      "validation": 55,
+      "source": "scripts/label_dataset.py",
+      "description": "Credit rating agency, instrument, debt quantum INR Cr, rating, outlook, and action."
+    },
+    "filing_v1": {
+      "modality": "text+image",
+      "train": 666,
+      "validation": 75,
+      "source": "scripts/label_dataset.py",
+      "description": "Material corporate filings (CIRP/IBC, litigation, KMP changes, QIP/fundraising)."
+    },
+    "corporate": {
+      "modality": "text",
+      "train": 226,
+      "validation": 25,
+      "source": "Market-Scanner/scanner/conclude.py",
+      "description": "Corporate actions (demergers, bonuses, splits, record dates)."
+    },
+    "conclude": {
+      "modality": "text",
+      "train": 247,
+      "validation": 28,
+      "source": "Market-Scanner/scanner/conclude.py",
+      "description": "Grounded 3-sentence synthesis over price, fundamentals, orders, corporate actions, and forecast packets."
+    },
+    "smart_decision": {
+      "modality": "text",
+      "train": 247,
+      "validation": 28,
+      "source": "Market-Scanner/scanner/tiered_llm.py",
+      "description": "Accounting, pledge, valuation, and governance anomaly risk audit."
+    },
+    "stock_regime_v1": {
+      "modality": "text",
+      "train": 354,
+      "validation": 39,
+      "holdout_eval": 87,
+      "source": "scripts/build_regime_experiment.py",
+      "description": "Multi-filing + rating + pledge + financials as-of classification separating distress vs. multibagger setup with calibrated confidence."
+    }
+  }
+}
