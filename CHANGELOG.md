@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.9] - 2026-12-07
+### Added
+- `scripts/train_unsloth_gemma4_e4b.ipynb`: Added Stage 10 (cloud disk cleanup + in-notebook `IQ4_XS` GGUF export & HF Hub upload to `maxh8086/gemma-stock-market-expert`) and updated Stage 11 local eval gate instructions.
+
 ## [0.3.8] - 2026-12-07
 ### Added & Fixed
 - Configured `gemma-market-expert:v1.0-iq4_xs` (`IQ4_XS` GGUF) in `configs/train_v1.yaml` and `scripts/package_gguf_ollama.ps1` (with `-ImatrixFile` and `-PushToHf` upload support).
