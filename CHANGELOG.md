@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.7] - 2026-12-07
+### Fixed
+- `scripts/train_unsloth_gemma4_e4b.ipynb`: Replaced eager list comprehension in Stage 6 with `LazyVisionDataset` + `thumbnail((1024, 1024))` so all `7,383` PNGs are loaded per-batch on demand instead of allocating `40+ GB` of System RAM at once.
+
 ## [0.3.6] - 2026-12-07
 ### Fixed
 - `scripts/train_unsloth_gemma4_e4b.ipynb`: Replaced `load_dataset("json")` in Stage 3 with direct JSONL loading so optional `stock_regime_v1` metadata keys (`cohort`, `bundle_seq_ids`) never trigger Arrow `CastError`.
