@@ -1,0 +1,13 @@
+{
+  "total_multibagger_rows": 1726,
+  "counts": {
+    "order_v1": 92,
+    "capacity_v1": 79,
+    "guidance_v1": 318,
+    "concall_v1": 344,
+    "results_v1": 351,
+    "rating_v1": 212,
+    "filing_v1": 330
+  },
+  "holdout_overlap": 0
+}

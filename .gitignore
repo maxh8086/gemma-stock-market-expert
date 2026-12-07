@@ -17,6 +17,7 @@ hf_token*
 
 # Raw large PDFs / images / JSONL datasets (stored on Hugging Face Hub)
 datasets/raw/
+datasets/images/
 datasets/*.jsonl
 __pycache__/
 *.pyc

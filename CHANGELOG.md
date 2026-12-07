@@ -5,6 +5,13 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.2.2] - 2026-12-07
+### Added
+- Resumable batched OpenRouter teacher labeling (`nvidia/nemotron-3-ultra-550b-a55b:free`) across all `5,097` filings (base + 44-stock distress/IBC slice + 86-stock multibagger slice, `0` holdout overlap).
+- Experimental `stock_regime_v1` 11th task (`build_regime_experiment.py`): max-context multi-filing + credit ratings + promoter pledge + `exchange_results` + `fund_snapshot` bundles (`393` train/val rows + `87` eval rows across `30` completely unseen companies).
+- Live progress monitor (`scripts/status.py`), deterministic cleanup (`scripts/clean_datasets.py`), pre-training dataset audit (`scripts/audit_datasets.py`), and `docs/DATASET_AUDIT_v0.2.2.md`.
+- Stratified `90/10` `train.jsonl` (`4,938`) and `validation.jsonl` (`552`) split.
+
 ## [0.2.1] - 2026-12-07
 
 ### Changed

@@ -1,7 +1,7 @@
 # Consolidated Multi-Task Fine-Tuning Spec (`gemma-4-E4B-it`)
 
 1. **Runtime & Hardware:**
-   - Target local model: `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`3.09 GB` VRAM at `num_ctx=16384`, `4611 / 8188 MiB` GPU on RTX 4060 Laptop GPU, `4.27s` warm avg).
+   - Target local model: `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` (`3.09 GB` VRAM, default Ollama context window—no `num_ctx` override; `4.27s` warm avg).
    - Training host: Free `16 GB+` cloud GPU (**Kaggle** `2x T4`/`P100`, **Google Colab** `T4` with `fp16=True`, or **Modal/Lightning** `L4`/`A10G` with `bf16=True`). Download only the `~65 MB` `r=16` LoRA adapter; keep `.env`/secrets off cloud notebooks (public NSE/BSE filings only).
    - Local merge & quantization tools (already on disk under `C:\Users\vaibh\Downloads\Projects\llama.cpp`): `convert_hf_to_gguf.py`, `convert_lora_to_gguf.py`, `llama-b11712-bin-win-cuda-12.4-x64\llama-quantize.exe`, and `llama-imatrix.exe`.
    - Multimodal strategy: **Vision ON (`finetune_vision_layers=True`)**, **Audio & Video OFF** (unused/disabled). Feed **rendered PDF page images + `pypdf` text** on table-heavy/scanned filings (`RVNL`, financial statements, credit ratings, capacity tables) alongside `finetune_language_layers=True`.
