@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.14] - 2026-12-07
+### Added
+- `docs/LLMOPS_ARCHITECTURE.md`: Added Section 6 documenting the `Modal` vs. `AWS` vs. `Azure` enterprise platform & GPU cost comparison.
+
 ## [0.3.13] - 2026-12-07
 ### Fixed
 - `scripts/train_modal.py`: Replaced `warmup_ratio` (removed in `transformers 5.17`) with `warmup_steps=50` and mounted a persistent `modal.Volume` (`gemma-market-cache`) for dataset PNGs, HF weights, and epoch checkpoints so restarts don't re-download 7,386 files.

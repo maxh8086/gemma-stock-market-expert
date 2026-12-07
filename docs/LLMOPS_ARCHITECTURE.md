@@ -58,3 +58,23 @@ Before promoting any fine-tuned `IQ4_XS` GGUF into `Market-Scanner`:
 - **Serving & Rollback (`Market-Scanner`):** `llm_router.py` + `llm_provider_configs` DB table allow zero-downtime switching or rollback between Ollama model tags and cloud fallbacks (OpenRouter / Gemini).
 - **Telemetry:** Production calls log latency, schema parse errors, and grounding overrides in PostgreSQL (`llm_calls` / `llm_usage_logs`).
 - **v2 Roadmap (Data-Centric):** Capture production edge cases and evaluate after `v1` whether to add a `tool_calling_v1` slice (replay-mixed with `v1` data to avoid catastrophic forgetting).
+
+---
+
+## 6. Cloud & Corporate Platform Mapping (`Modal` vs. `AWS` vs. `Azure`)
+
+Every layer of this solo/open-weight LLMOps stack maps directly to enterprise **AWS** and **Azure** equivalents for corporate deployment (private VPC/VNet, KMS/Key Vault, and IAM/Entra ID auditability):
+
+| Our Stack | Corporate AWS Equivalent | Corporate Azure Equivalent | Enterprise Purpose |
+|---|---|---|---|
+| **Modal Ephemeral `H200` Container** (`train_modal.py`) | **SageMaker Training Jobs** *(or EKS + Karpenter / AWS Batch)* | **Azure Machine Learning (AML) Jobs / Compute Clusters** *(or AKS)* | Scale-to-zero GPU jobs (`per-second` billing), spot resume checkpoints, private **VPC / VNet**. |
+| **Hugging Face Dataset & Model Hub** | **S3 (versioned) + SageMaker Model Registry** | **Azure Blob / ADLS Gen2 + AML Data Assets & Model Registry** | Versioned datasets & models encrypted with **KMS / Key Vault** and audited via **IAM / Entra ID**. |
+| **`train_v1.yaml` + `eval_v1.py` Gate** | **SageMaker Pipelines** | **Azure ML Pipelines** *(or Azure DevOps / GitHub Actions + AML)* | Automated `Train -> Eval Gate -> Approve` before promotion. |
+| **No-Code Managed Fine-Tuning** | **Amazon Bedrock Fine-Tuning / Custom Model Import** | **Azure AI Foundry (Managed Fine-Tuning)** | Managed LoRA/SFT directly from cloud storage without custom PyTorch/Unsloth scripts. |
+| **Ollama Local Serving** | **SageMaker Endpoints / ECS / EKS** (`vLLM`, `TGI`) | **Azure ML Managed Online Endpoints / Foundry / AKS** (`vLLM`) | Managed autoscaling endpoints behind private networking with telemetry (`CloudWatch` / `Azure Monitor`). |
+
+**Cost & GPU Choice Tradeoff:**
+- **Modal (`1x H200` `\$4.99/hr`):** Ideal for solo/R&D — zero quota tickets, instant `1x H200` / `A100` (`~\$1.50` per full `bf16` run).
+- **AWS (`P5`/`P5e`):** `H100`/`H200` are primarily `8x GPU` nodes (`~\$63–\$98/hr`), with single-GPU `L4`/`A10G` (`G6`/`G5`) at `~\$0.80–\$1.20/hr`.
+- **Azure (`NDv5` / `NC40ads_H100_v5`):** Offers both `8x H200` and single `1x H100` VMs (requires enterprise GPU quota approval).
+
