@@ -5,6 +5,10 @@ Versioning follows `MAJOR.MINOR.PATCH` tracked in [`VERSION`](VERSION).
 
 ## Unreleased
 
+## [0.3.3] - 2026-12-07
+### Changed
+- Expanded Step 6 of the Reusable Starter Prompt in `docs/LLMOPS_PLAYBOOK.md` with explicit resumable checkpointing, persistent storage backup, `3–5` epoch overfitting guardrails, modality/template parity, and post-train sanity checks.
+
 ## [0.3.2] - 2026-12-07
 ### Fixed
 - `scripts/train_unsloth_gemma4_e4b.ipynb`: Fixed `tokenizer` -> `processor` `NameError` in Stage 9 save/push, added `snapshot_download(..., revision=DATASET_REV)` so all `7,383` PDF page PNGs are downloaded in cloud notebooks, wired `configs/train_v1.yaml` parameters directly into training, and added Stage 8 inference sanity check + `run_manifest.json` lineage upload.

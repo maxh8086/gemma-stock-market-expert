@@ -64,7 +64,10 @@ You are an expert LLMOps & Applied ML Engineer. I want to build, fine-tune, eval
 3. **Versioned Task & Schema Registry:** Define strict versioned schemas (`<task>_v1`) in a single registry so training and inference share identical contracts.
 4. **Leakage-Free Dataset & Holdout Splits:** Exclude all eval holdouts at ingestion; enforce entity/company-level splits for classification tasks; build resumable teacher pipelines with quota/batch controls.
 5. **Audit Before Clean, Clean Before Split:** Run a read-only audit first (JSON validity, schema enums, image `PIL.Image.verify()`, text mojibake, leakage checks), document all anomalies before fixing, clean deterministically, then create stratified `train` / `validation` splits and pin the immutable HF commit SHA.
-6. **Declarative Config & Reproducible Training:** Write a `configs/train_v1.yaml` pinning `(code_sha, dataset_hf_sha, seed, LoRA rank, modalities, eval_gates)` alongside an epoch-checkpointed trainer with early stopping.
+6. **Declarative Config & Resumable, Guardrailed Training:**
+   - Write `configs/train_v1.yaml` pinning `(code_sha, dataset_hf_sha, seed, LoRA rank, modalities, eval_gates)`.
+   - Use **resumable checkpoints** (`save_strategy="steps"`/`"epoch"`, `save_total_limit=3`, automatic `resume_from_checkpoint` detection, and persistent output dir e.g. Google Drive/HF Hub backup so Colab/Kaggle disconnects lose minutes, not hours).
+   - Enable only required modalities (e.g., Vision ON, Audio/Video OFF), cap epochs (`3–5` max for structured JSON with `load_best_model_at_end=True` and `EarlyStoppingCallback`), verify exact `processor` vs `tokenizer` APIs, keep `<think>`/chat templates identical between training and inference, and run a 1-row post-train JSON sanity check before uploading the LoRA adapter + `run_manifest.json`.
 7. **Automated Eval Gate & Immutable Serving Tags:** Build `eval_v1.py` to gate promotion on accuracy, schema validity, calibration, and latency before tagging (`<model>:v1.0-q4_k_m`) and wiring into the production router with fallback + rollback support.
 
 Start by asking any clarifying questions about my data sources, hardware, and holdout benchmarks, then propose Phase 1 (Baseline + Repo Scaffolding).
